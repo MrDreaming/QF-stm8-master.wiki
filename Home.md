@@ -141,7 +141,7 @@ void testDelay(){
    LED_Init();
    Tim1_Init();
    Gpio_Led_Init();
-   //LED2_Open(); /* 让所有灯灭 */
+   //LED2_Open(); 
    //LED1_Open();
    //LED2_Close();
    //GPIO_WriteLow(GPIOD,GPIO_PIN_2);
@@ -156,17 +156,15 @@ void onTimeTickerPerMs(){
     g_heardtickCount = 0;
     //Uart1SendData(TxReboot_Buffer, countof(TxReboot_Buffer)-1);
     // to reboot PA 3
-    isWatchDogStart = false; // when app wakeup watch-dog
-    GPIO_WriteReverse(GPIOA,GPIO_PIN_3);// reboot cpu
-    //delay_ms(500);
-    for(uint32_t i =0; i<65534; i++);// delay_ms() is failed !
+    isWatchDogStart = false; 
+    GPIO_WriteReverse(GPIOA,GPIO_PIN_3);
+    for(uint32_t i =0; i<65534; i++);
     GPIO_WriteReverse(GPIOA,GPIO_PIN_3);
     
   }
   g_ClockTicker++;
   if(g_ClockTicker > 500){
     g_ClockTicker = 1;
-    //Gpio_Led_Reverse();
   }
   if(g_ClockTicker == 100
      || g_ClockTicker == 200
@@ -210,7 +208,7 @@ void onTimeTickerPerMs(){
           Uart1SendData(Tx_DoorSensor01_down, countof(Tx_DoorSensor01_down));
         }
         countDoor01Down++;
-      }else if(GPIO_ReadInputPin(GPIOB,KEY_DOOR01) == /*Key_Up*/Key_Down && countDoor01Down > 0){
+      }else if(GPIO_ReadInputPin(GPIOB,KEY_DOOR01) == Key_Down && countDoor01Down > 0){
         Uart1SendData(Tx_DoorSensor01_up, countof(Tx_DoorSensor01_up));
         countDoor01Down = 0;
       }
@@ -220,7 +218,7 @@ void onTimeTickerPerMs(){
           Uart1SendData(Tx_DoorSensor02_down, countof(Tx_DoorSensor02_down));
         }
         countDoor02Down++;
-      }else if(GPIO_ReadInputPin(GPIOB,KEY_DOOR02) == /*Key_Up*/Key_Down && countDoor02Down > 0){
+      }else if(GPIO_ReadInputPin(GPIOB,KEY_DOOR02) == Key_Down && countDoor02Down > 0){
         Uart1SendData(Tx_DoorSensor02_up, countof(Tx_DoorSensor02_up));
         countDoor02Down = 0;
       }
