@@ -1,6 +1,8 @@
 这main函数使用了轮询的方式获取按键的值
+
 通过每100ms检测一次，因为通过测试会发现每次按键动作都是超过100毫秒的
-`
+
+```
 #include "stm8s.h"
 #include "stm8s_clk.h"
 #include "intrinsics.h"
@@ -244,6 +246,6 @@ void onTimeTickerPerMs(){
       }   
    }
 }
-`
+```
 
 记录按下弹起的动作，测试没有发现有抖动的情况
